@@ -14,7 +14,6 @@ return new class extends Migration
     public function up()
 {
     Schema::table('categories', function (Blueprint $table) {
-        // Menambah kolom deskripsi setelah nama_kategori, boleh kosong (nullable)
         $table->text('deskripsi')->nullable()->after('nama_kategori');
     });
 }

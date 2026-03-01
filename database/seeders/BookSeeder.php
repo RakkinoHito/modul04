@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Book; // Jangan lupa ini agar Model Book terbaca
+use App\Models\Book; 
 
 class BookSeeder extends Seeder
 {

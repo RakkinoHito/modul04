@@ -10,7 +10,6 @@ class Book extends Model
     use HasFactory;
     protected $fillable = ['category_id', 'judul', 'penulis', 'tahun_terbit', 'stok'];
 
-    // Relasi: Buku milik satu Kategori
     public function category()
     {
         return $this->belongsTo(Category::class);

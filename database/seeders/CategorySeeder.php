@@ -4,8 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Category; // Bagian ini penting agar model terbaca
-
+use App\Models\Category; 
 class CategorySeeder extends Seeder
 {
     /**
