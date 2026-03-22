@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -21,8 +22,8 @@ class BookController extends Controller
         }
 
         $books = $query->paginate(10)->appends($request->all());
+
         $total_books = Book::count();
-        
         $categories = Category::all();
         
         $total_per_category = [];
@@ -46,13 +47,19 @@ class BookController extends Controller
             'judul' => 'required',
             'penulis' => 'required',
             'tahun_terbit' => 'required|numeric',
-            'stok' => 'required|numeric'
+            'stok' => 'required|numeric',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        Book::create($request->all());
+        $data = $request->all();
 
-        return redirect()->route('books.index')
-            ->with('success','Data berhasil ditambahkan');
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('books', 'public');
+        }
+
+        Book::create($data);
+
+        return redirect()->route('books.index')->with('success','Data berhasil ditambahkan');
     }
 
     public function edit(Book $book) 
@@ -68,20 +75,32 @@ class BookController extends Controller
             'judul' => 'required',
             'penulis' => 'required',
             'tahun_terbit' => 'required|numeric',
-            'stok' => 'required|numeric'
+            'stok' => 'required|numeric',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048'
         ]);
 
-        $book->update($request->all());
+        $data = $request->all();
 
-        return redirect()->route('books.index')
-            ->with('success','Data berhasil diupdate');
+        if ($request->hasFile('image')) {
+            if ($book->image) {
+                Storage::disk('public')->delete($book->image);
+            }
+            $data['image'] = $request->file('image')->store('books', 'public');
+        }
+
+        $book->update($data);
+
+        return redirect()->route('books.index')->with('success','Data berhasil diupdate');
     }
 
     public function destroy(Book $book)
     {
+        if ($book->image) {
+            Storage::disk('public')->delete($book->image);
+        }
+        
         $book->delete();
 
-        return redirect()->route('books.index')
-            ->with('success','Data berhasil dihapus');
+        return redirect()->route('books.index')->with('success','Data berhasil dihapus');
     }
 }

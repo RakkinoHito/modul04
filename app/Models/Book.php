@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Book extends Model
 {
     use HasFactory;
-    protected $fillable = ['category_id', 'judul', 'penulis', 'tahun_terbit', 'stok'];
+
+    protected $fillable = ['category_id', 'judul', 'penulis', 'tahun_terbit', 'stok', 'image'];
 
     public function category()
     {

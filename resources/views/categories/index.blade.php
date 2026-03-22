@@ -17,12 +17,25 @@
         <table class="table table-bordered table-striped">
             <thead class="table-dark">
                 <tr>
-                    <th width="50">No</th>
-                    <th>Nama Kategori</th>
+                    <th>No</th>
+                    <th>Cover</th>
+                    <th>Judul</th>
+                    <th>Penulis</th>
+                    <th>Tahun</th>
+                    <th>Stok</th>
                     <th width="150">Aksi</th>
                 </tr>
             </thead>
             <tbody>
+                <td>{{ $books->firstItem() + $key }}</td>
+                    <td>
+                        @if($book->image)
+                            <img src="{{ asset('storage/' . $book->image) }}" alt="Cover" style="height: 60px; object-fit: cover; border-radius: 4px;">
+                        @else
+                            <span class="text-muted">Tanpa Cover</span>
+                        @endif
+                    </td>
+                    <td>{{ $book->judul }}</td>
                 @forelse($categories as $key => $category)
                 <tr>
                     <td>{{ $categories->firstItem() + $key }}</td>
